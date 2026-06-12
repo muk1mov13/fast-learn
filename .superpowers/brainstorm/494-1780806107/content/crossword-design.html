@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krossvord dizayn</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f5f6fa; color: #222; }
+  .page { max-width: 480px; margin: 0 auto; padding: 16px; }
+  h2 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #888; margin-bottom: 16px; }
+
+  /* GRID */
+  .grid-wrap { background: white; border-radius: 14px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  .grid-title { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: #3b5bdb; text-transform: uppercase; margin-bottom: 10px; }
+  .grid { display: grid; gap: 2px; width: fit-content; margin: 0 auto; }
+  .cell {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; border-radius: 3px;
+    position: relative; cursor: pointer;
+    transition: background .15s;
+  }
+  .cell.black { background: #1e1e2e; border-radius: 3px; cursor: default; }
+  .cell.empty { background: white; border: 1.5px solid #dde; color: #ccc; }
+  .cell.empty:hover { border-color: #3b5bdb; }
+  .cell.active { background: #dbeafe; border: 2px solid #3b5bdb; color: #1e3a8a; }
+  .cell.word-active { background: #e0e7ff; border: 1.5px solid #818cf8; color: #1e1b4b; }
+  .cell.correct { background: #dcfce7; border: 1.5px solid #22c55e; color: #15803d; }
+  .cell.answered { background: #f0fdf4; border: 1.5px solid #86efac; color: #166534; }
+  .num {
+    position: absolute; top: 1px; left: 2px;
+    font-size: 6.5px; font-weight: 700; color: #3b5bdb; line-height: 1;
+  }
+  .cell.answered .num, .cell.correct .num { color: #15803d; }
+
+  /* INPUT AREA */
+  .input-area {
+    background: white; border-radius: 14px;
+    padding: 14px 16px; margin-top: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+  .clue-label { font-size: 11px; font-weight: 700; color: #3b5bdb; letter-spacing: .5px; margin-bottom: 6px; }
+  .clue-text { font-size: 13px; color: #333; margin-bottom: 10px; line-height: 1.4; }
+  .letter-boxes { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+  .lbox {
+    width: 28px; height: 32px;
+    border: 2px solid #3b5bdb; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: #1e3a8a; background: #eff6ff;
+  }
+  .lbox.empty { background: white; color: #ccc; border-color: #cbd5e1; }
+  .lbox.correct { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+  .check-btn {
+    background: #3b5bdb; color: white; border: none;
+    padding: 10px 24px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    width: 100%;
+  }
+  .check-btn.ok { background: #22c55e; }
+  .check-btn.err { background: #ef4444; }
+
+  /* CLUES LIST */
+  .clues-section { margin-top: 12px; }
+  .clues-title { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #888; text-transform: uppercase; margin-bottom: 8px; padding: 0 2px; }
+  .clue-item {
+    background: white; border-radius: 10px;
+    padding: 10px 13px; margin-bottom: 6px;
+    cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+    border: 1.5px solid transparent;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    transition: border-color .15s;
+  }
+  .clue-item:hover { border-color: #3b5bdb; }
+  .clue-item.active { border-color: #3b5bdb; background: #eff6ff; }
+  .clue-item.done { opacity: .55; }
+  .clue-num { font-size: 12px; font-weight: 800; color: #3b5bdb; min-width: 28px; }
+  .clue-body { flex: 1; }
+  .clue-q { font-size: 12px; color: #333; line-height: 1.35; }
+  .clue-ans { font-size: 11px; color: #22c55e; font-weight: 700; margin-top: 2px; letter-spacing: 1.5px; }
+  .dir-badge {
+    font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px;
+    background: #e0e7ff; color: #4338ca; margin-right: 4px;
+  }
+  .dir-badge.v { background: #fce7f3; color: #9d174d; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tab {
+    padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    cursor: pointer; border: 1.5px solid #e2e8f0; background: white; color: #666;
+  }
+  .tab.active { background: #3b5bdb; color: white; border-color: #3b5bdb; }
+
+  /* LEGEND */
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 11px; color: #888; }
+  .legend span { display: flex; align-items: center; gap: 3px; }
+  .dot { width: 10px; height: 10px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h2>Krossvord</h2>
+  <p class="subtitle">1-mavzu · 13 ta atama</p>
+
+  <!-- GRID -->
+  <div class="grid-wrap">
+    <div class="grid-title">Krossvord panjarasi</div>
+    <div class="legend">
+      <span><div class="dot" style="background:#e0e7ff;border:1.5px solid #818cf8;"></div> Tanlangan so'z</span>
+      <span><div class="dot" style="background:#dcfce7;border:1.5px solid #22c55e;"></div> To'g'ri javob</span>
+      <span><div class="dot" style="background:#1e1e2e;"></div> Bo'sh</span>
+    </div>
+
+    <!-- 11x8 simplified grid showing key intersections -->
+    <div class="grid" style="grid-template-columns: repeat(11, 28px);">
+
+      <!-- Row 0: _ _ _ _ _ _ _ _ T _ _ -->
+      <div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div>
+      <div class="cell empty"><span class="num">3</span></div>
+      <div class="cell black"></div><div class="cell black"></div>
+
+      <!-- Row 1: _ I _ _ _ _ _ _ E _ _ -->
+      <div class="cell black"></div>
+      <div class="cell answered">N<span class="num">2</span></div>
+      <div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div>
+      <div class="cell empty"></div>
+      <div class="cell black"></div><div class="cell black"></div>
+
+      <!-- Row 2: _ N _ _ _ _ _ _ X _ _ -->
+      <div class="cell black"></div>
+      <div class="cell answered">N</div>
+      <div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div>
+      <div class="cell empty"></div>
+      <div class="cell black"></div><div class="cell black"></div>
+
+      <!-- Row 3: R I V O J L A N I S H  (RIVOJLANISH, highlighted as active) -->
+      <div class="cell active"><span class="num">1</span>R</div>
+      <div class="cell word-active">I</div>
+      <div class="cell word-active">V</div>
+      <div class="cell word-active">O</div>
+      <div class="cell word-active">J</div>
+      <div class="cell word-active">L</div>
+      <div class="cell word-active">A</div>
+      <div class="cell word-active">N</div>
+      <div class="cell word-active">I</div>
+      <div class="cell word-active">S</div>
+      <div class="cell word-active">H</div>
+
+      <!-- Row 4: _ O _ _ _ _ _ _ O _ _ -->
+      <div class="cell black"></div>
+      <div class="cell answered">O</div>
+      <div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div>
+      <div class="cell empty"></div>
+      <div class="cell black"></div><div class="cell black"></div>
+
+      <!-- Row 5: _ V _ _ _ _ _ _ G _ _ -->
+      <div class="cell black"></div>
+      <div class="cell empty">V</div>
+      <div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div>
+      <div class="cell empty"></div>
+      <div class="cell black"></div><div class="cell black"></div>
+
+      <!-- Row 6: _ A _ _ _ _ _ _ I _ _ -->
+      <div class="cell black"></div>
+      <div class="cell empty">A</div>
+      <div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div><div class="cell black"></div>
+      <div class="cell correct">I</div>
+      <div class="cell black"></div><div class="cell black"></div>
+
+      <!-- Row 7 (STRATEGIYA horizontal): S T R A T E G I Y A _ -->
+      <div class="cell correct"><span class="num">7</span>S</div>
+      <div class="cell correct">T</div>
+      <div class="cell correct">R</div>
+      <div class="cell correct">A</div>
+      <div class="cell correct">T</div>
+      <div class="cell correct">E</div>
+      <div class="cell correct">G</div>
+      <div class="cell correct">I</div>
+      <div class="cell correct">Y</div>
+      <div class="cell correct">A</div>
+      <div class="cell black"></div>
+    </div>
+  </div>
+
+  <!-- ACTIVE INPUT -->
+  <div class="input-area">
+    <div class="clue-label">1 → Gorizontal · 11 harf</div>
+    <div class="clue-text">Jamiyat taraqqiyotini tezlashtiruvchi jarayon.</div>
+    <div class="letter-boxes">
+      <div class="lbox">R</div>
+      <div class="lbox">I</div>
+      <div class="lbox">V</div>
+      <div class="lbox">O</div>
+      <div class="lbox">J</div>
+      <div class="lbox empty">_</div>
+      <div class="lbox empty">_</div>
+      <div class="lbox empty">_</div>
+      <div class="lbox empty">_</div>
+      <div class="lbox empty">_</div>
+      <div class="lbox empty">_</div>
+    </div>
+    <button class="check-btn">Tekshirish</button>
+  </div>
+
+  <!-- CLUES -->
+  <div class="clues-section">
+    <div class="tabs">
+      <div class="tab active">→ Gorizontal</div>
+      <div class="tab">↓ Vertikal</div>
+    </div>
+
+    <div class="clue-item active">
+      <div class="clue-num"><span class="dir-badge">→</span>1</div>
+      <div class="clue-body">
+        <div class="clue-q">Jamiyat taraqqiyotini tezlashtiruvchi jarayon. (11)</div>
+      </div>
+    </div>
+    <div class="clue-item done">
+      <div class="clue-num"><span class="dir-badge">→</span>7</div>
+      <div class="clue-body">
+        <div class="clue-q">Innovatsion rivojlanish uchun belgilangan uzoq muddatli reja. (10)</div>
+        <div class="clue-ans">✓ STRATEGIYA</div>
+      </div>
+    </div>
+    <div class="clue-item">
+      <div class="clue-num"><span class="dir-badge">→</span>6</div>
+      <div class="clue-body">
+        <div class="clue-q">Texnik ijodkorlik rivojlantiradigan fikrlash usuli. (8)</div>
+      </div>
+    </div>
+    <div class="clue-item">
+      <div class="clue-num"><span class="dir-badge">→</span>9</div>
+      <div class="clue-body">
+        <div class="clue-q">G'oyalarni hayotga tatbiq etish jarayoni. (8)</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// Inject into superpowers frame if available
+if(window.parent !== window) {
+  // standalone page
+}
+</script>
+</body>
+</html>

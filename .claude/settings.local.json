@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "mcp__plugin_playwright_playwright__browser_click",
+      "mcp__plugin_playwright_playwright__browser_run_code_unsafe",
+      "mcp__plugin_playwright_playwright__browser_take_screenshot",
+      "Bash(unzip -p krossvord/4_krassword.docx word/document.xml)",
+      "Bash(unzip -p amaliyot/4_amaliy.docx word/document.xml)",
+      "Bash(unzip -p amaliyot/4_topshiriq.docx word/document.xml)",
+      "Bash(unzip -p maruza/5_maruza.docx word/document.xml)",
+      "Bash(unzip -p maruza/5_savollar.docx word/document.xml)",
+      "Bash(unzip -p glossariy/5_glossari.docx word/document.xml)",
+      "Bash(unzip -p test/5_test.docx word/document.xml)",
+      "Bash(unzip -p krossvord/5_krassword.docx word/document.xml)",
+      "Bash(unzip -p amaliyot/5_amaliy.docx word/document.xml)",
+      "Bash(unzip -p amaliyot/5_topshiriq.docx word/document.xml)",
+      "Bash(unzip -p maruza/6_maruza.docx word/document.xml)",
+      "Bash(unzip -p maruza/6_savollar.docx word/document.xml)",
+      "Bash(unzip -p \"glossariy/6_glossari.docx\" word/document.xml)",
+      "Bash(sed 's/<[^>]*>//g')",
+      "Bash(unzip -p \"test/6_test.docx\" word/document.xml)",
+      "Bash(unzip -p \"maruza/6_savollar.docx\" word/document.xml)",
+      "Bash(unzip -l \"resurs/6_resurs.pptx\")",
+      "Bash(unzip -p resurs/6_resurs.pptx ppt/slides/slide__TRACKED_VAR__.xml)",
+      "Bash(unzip -p \"maruza/7_savollar.docx\" word/document.xml)",
+      "Bash(unzip -p \"glossariy/7_glossari.docx\" word/document.xml)",
+      "Bash(unzip -p \"krossvord/8_krassword.docx\" word/document.xml)",
+      "Bash(unzip -p \"amaliyot/8_amaliy.docx\" word/document.xml)",
+      "Bash(unzip -p \"amaliyot/8_topshiriq.docx\" word/document.xml)",
+      "Bash(flutter devices *)",
+      "Bash(flutter run *)",
+      "Bash(flutter analyze *)",
+      "mcp__plugin_playwright_playwright__browser_tabs",
+      "mcp__plugin_playwright_playwright__browser_snapshot",
+      "Bash(git stash *)",
+      "Bash(flutter test *)",
+      "Bash(flutter pub *)",
+      "WebSearch",
+      "PowerShell(robocopy \"C:\\\\Users\\\\user\\\\flutter\" \"D:\\\\flutter\" /E /MOVE /NP /NFL /NDL /NJH /NJS 2>&1)"
+    ]
+  }
+}

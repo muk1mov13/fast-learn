@@ -1,0 +1,81 @@
+<h2>Krossvord — interaksiya usuli</h2>
+<p class="subtitle">Quyida ikki xil yondashuv ko'rsatilgan. Qaysi biri qulay?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Grid-birinchi (tavsiya)</h3>
+      <p>Katta krossvord panjarasi ko'rinadi. Foydalanuvchi katakcha yoki savol raqamiga bosadi → o'sha so'z uchun input field paydo bo'ladi → javob yoziladi → harflar panjara ichiga joylashadi.</p>
+      <div style="margin-top:12px; background:#f0f4ff; border-radius:8px; padding:12px; font-family:monospace; font-size:13px; line-height:1.8;">
+        <div style="color:#666; margin-bottom:6px; font-family:sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:1px;">GRID PREVIEW</div>
+        <table style="border-collapse:collapse; margin:0 auto;">
+          <tr>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#1a3bbf;color:white;text-align:center;font-size:11px;font-weight:bold;position:relative;">
+              <span style="position:absolute;top:1px;left:2px;font-size:7px;color:#adf;">1</span>R
+            </td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:white;text-align:center;font-size:11px;color:#333;">I</td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:white;text-align:center;font-size:11px;color:#333;">V</td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:white;text-align:center;font-size:11px;color:#333;">O</td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:white;text-align:center;font-size:11px;color:#333;">J</td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#222;"></td>
+          </tr>
+          <tr>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#222;"></td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#e8f0fe;text-align:center;font-size:11px;color:#1a3bbf;font-weight:bold;">N</td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#222;"></td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#e8f0fe;text-align:center;font-size:11px;color:#1a3bbf;font-weight:bold;position:relative;"><span style="position:absolute;top:1px;left:2px;font-size:7px;color:#888;">3</span>T</td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#222;"></td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#222;"></td>
+          </tr>
+          <tr>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#222;"></td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#e8f0fe;text-align:center;font-size:11px;color:#1a3bbf;font-weight:bold;">N</td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#222;"></td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#e8f0fe;text-align:center;font-size:11px;color:#1a3bbf;font-weight:bold;">E</td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#222;"></td>
+            <td style="width:26px;height:26px;border:1px solid #bbb;background:#222;"></td>
+          </tr>
+          <tr>
+            <td colspan="6" style="padding:6px 0; text-align:center; font-family:sans-serif; font-size:11px; color:#888;">... va h.k.</td>
+          </tr>
+        </table>
+        <div style="margin-top:10px; background:white; border:1.5px solid #1a3bbf; border-radius:6px; padding:6px 10px; font-family:sans-serif; font-size:12px;">
+          <span style="color:#1a3bbf; font-weight:700;">1 →</span> Jamiyat taraqqiyotini tezlashtiruvchi jarayon:
+          <span style="letter-spacing:3px; color:#aaa; font-size:13px;">_ _ _ _ _ _ _ _ _ _ _</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Savol-birinchi (soddaroq)</h3>
+      <p>Yuqorida kichik krossvord panjarasi (faqat ko'rish uchun). Pastda savollar ro'yxati. Har bir savolga text field — javob yozilgach panjara to'ladi.</p>
+      <div style="margin-top:12px; background:#f0f4ff; border-radius:8px; padding:12px; font-family:sans-serif; font-size:12px;">
+        <div style="color:#666; margin-bottom:8px; font-size:11px; text-transform:uppercase; letter-spacing:1px;">SAVOLLAR RO'YXATI</div>
+        <div style="background:white; border:1px solid #ddd; border-radius:6px; padding:8px; margin-bottom:6px;">
+          <div style="color:#1a3bbf; font-weight:700; font-size:11px;">1 → Gorizontal (11 harf)</div>
+          <div style="color:#444; font-size:12px; margin:3px 0;">Jamiyat taraqqiyotini tezlashtiruvchi jarayon.</div>
+          <div style="display:flex; gap:4px; margin-top:4px;">
+            <div style="width:20px;height:24px;border:1.5px solid #1a3bbf;border-radius:3px;text-align:center;line-height:24px;font-size:12px;color:#1a3bbf;font-weight:bold;">R</div>
+            <div style="width:20px;height:24px;border:1.5px solid #1a3bbf;border-radius:3px;text-align:center;line-height:24px;font-size:12px;color:#1a3bbf;font-weight:bold;">I</div>
+            <div style="width:20px;height:24px;border:1.5px solid #ddd;border-radius:3px;background:#f5f5f5;"></div>
+            <div style="width:20px;height:24px;border:1.5px solid #ddd;border-radius:3px;background:#f5f5f5;"></div>
+            <div style="width:20px;height:24px;border:1.5px dashed #bbb;border-radius:3px;background:#fafafa;text-align:center;line-height:22px;font-size:10px;color:#bbb;">_</div>
+          </div>
+        </div>
+        <div style="background:white; border:1px solid #ddd; border-radius:6px; padding:8px;">
+          <div style="color:#888; font-weight:700; font-size:11px;">2 ↓ Vertikal (11 harf)</div>
+          <div style="color:#444; font-size:12px; margin:3px 0;">Yangilik yaratishga qaratilgan faoliyat.</div>
+          <input style="width:100%;border:1.5px solid #ddd;border-radius:4px;padding:4px 8px;font-size:12px;outline:none;" placeholder="Javobni kiriting..." />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:20px; background:#fffbe6; border:1px solid #f0d060; border-radius:8px; padding:14px; font-size:13px;">
+  <strong>Texnik eslatma:</strong> Krossvord panjara koordinatalari (qaysi so'z qaysi qatorda, ustunda boshlanadi) JSON fayllariga qo'shiladi. Bu bir martalik ish — keyin Flutter avtomatik chizadi.
+</div>
